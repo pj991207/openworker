@@ -45,6 +45,10 @@ Baseline investigation of the two unrelated failures:
     click opens the final control. This is controlled timing evidence, not a claim
     that the unchanged baseline test failed spontaneously. Diagnostic not in PR.
   These local failures are disclosed; the full Windows suite is NOT recorded as green.
+  Isolated rerun on patched a2fb2540:
+    npx playwright test e2e/automation-toast.spec.ts e2e/reasoning.spec.ts
+      --repeat-each=3 --workers=2 --retries=0
+    9 passed (33.3s). This does not replace the failing full-suite result above.
 
 Capture method:
   The committed e2e/long-url-wrap.spec.ts captures layout.png before its containment

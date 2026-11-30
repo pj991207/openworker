@@ -1,0 +1,28 @@
+[WebServer] (node:40608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 2 workers
+
+(node:24656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (7.3s)
+  ok 3 [chromium] › e2e\reasoning.spec.ts:7:1 › thinking streams live, then persists as a collapsed disclosure on the answer (1.8s)
+(node:50648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (1.5s)
+  ok 1 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (12.6s)
+(node:36380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 [chromium] › e2e\reasoning.spec.ts:7:1 › thinking streams live, then persists as a collapsed disclosure on the answer (1.9s)
+(node:25780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (6.7s)
+  ok 7 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (1.5s)
+(node:52188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 8 [chromium] › e2e\reasoning.spec.ts:7:1 › thinking streams live, then persists as a collapsed disclosure on the answer (1.9s)
+  ok 9 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (6.7s)
+
+  9 passed (33.3s)
