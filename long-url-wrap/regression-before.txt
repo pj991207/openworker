@@ -1,0 +1,146 @@
+[WebServer] (node:27264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:43140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\long-url-wrap.spec.ts:20:5 › long URLs at 1000px › user URL stays inside the right-aligned bubble (13.3s)
+(node:26088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › e2e\long-url-wrap.spec.ts:33:5 › long URLs at 1000px › assistant URL wraps without truncating the link (1.9s)
+(node:34960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › e2e\long-url-wrap.spec.ts:44:5 › long URLs at 1000px › automation URL title and instructions leave actions accessible (2.1s)
+(node:20024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › e2e\long-url-wrap.spec.ts:20:5 › long URLs at 1280px › user URL stays inside the right-aligned bubble (1.8s)
+(node:29752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium] › e2e\long-url-wrap.spec.ts:33:5 › long URLs at 1280px › assistant URL wraps without truncating the link (1.5s)
+(node:20440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [chromium] › e2e\long-url-wrap.spec.ts:44:5 › long URLs at 1280px › automation URL title and instructions leave actions accessible (2.1s)
+
+
+  1) [chromium] › e2e\long-url-wrap.spec.ts:20:5 › long URLs at 1000px › user URL stays inside the right-aligned bubble 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 328.4375
+    Received:    -1494.765625
+
+       9 |   expect(outer).not.toBeNull();
+      10 |   expect(inner).not.toBeNull();
+    > 11 |   expect(inner!.x).toBeGreaterThanOrEqual(outer!.x - 1);
+         |                    ^
+      12 |   expect(inner!.x + inner!.width).toBeLessThanOrEqual(outer!.x + outer!.width + 1);
+      13 |   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+      14 | }
+        at expectContained (C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:11:20)
+        at C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:28:7
+
+    Error Context: test-results\long-url-wrap-long-URLs-at-68d07-de-the-right-aligned-bubble-chromium\error-context.md
+
+  2) [chromium] › e2e\long-url-wrap.spec.ts:33:5 › long URLs at 1000px › assistant URL wraps without truncating the link 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    1796
+
+      11 |   expect(inner!.x).toBeGreaterThanOrEqual(outer!.x - 1);
+      12 |   expect(inner!.x + inner!.width).toBeLessThanOrEqual(outer!.x + outer!.width + 1);
+    > 13 |   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+         |                                                                           ^
+      14 | }
+      15 |
+      16 | for (const width of [1000, 1280]) {
+        at expectContained (C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:13:75)
+        at C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:41:7
+
+    Error Context: test-results\long-url-wrap-long-URLs-at-e0175-without-truncating-the-link-chromium\error-context.md
+
+  3) [chromium] › e2e\long-url-wrap.spec.ts:44:5 › long URLs at 1000px › automation URL title and instructions leave actions accessible 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    1326
+
+      11 |   expect(inner!.x).toBeGreaterThanOrEqual(outer!.x - 1);
+      12 |   expect(inner!.x + inner!.width).toBeLessThanOrEqual(outer!.x + outer!.width + 1);
+    > 13 |   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+         |                                                                           ^
+      14 | }
+      15 |
+      16 | for (const width of [1000, 1280]) {
+        at expectContained (C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:13:75)
+        at C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:57:7
+
+    Error Context: test-results\long-url-wrap-long-URLs-at-bd965-ns-leave-actions-accessible-chromium\error-context.md
+
+  4) [chromium] › e2e\long-url-wrap.spec.ts:20:5 › long URLs at 1280px › user URL stays inside the right-aligned bubble 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 350.828125
+    Received:    -1237.15625
+
+       9 |   expect(outer).not.toBeNull();
+      10 |   expect(inner).not.toBeNull();
+    > 11 |   expect(inner!.x).toBeGreaterThanOrEqual(outer!.x - 1);
+         |                    ^
+      12 |   expect(inner!.x + inner!.width).toBeLessThanOrEqual(outer!.x + outer!.width + 1);
+      13 |   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+      14 | }
+        at expectContained (C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:11:20)
+        at C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:28:7
+
+    Error Context: test-results\long-url-wrap-long-URLs-at-b1106-de-the-right-aligned-bubble-chromium\error-context.md
+
+  5) [chromium] › e2e\long-url-wrap.spec.ts:33:5 › long URLs at 1280px › assistant URL wraps without truncating the link 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    1561
+
+      11 |   expect(inner!.x).toBeGreaterThanOrEqual(outer!.x - 1);
+      12 |   expect(inner!.x + inner!.width).toBeLessThanOrEqual(outer!.x + outer!.width + 1);
+    > 13 |   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+         |                                                                           ^
+      14 | }
+      15 |
+      16 | for (const width of [1000, 1280]) {
+        at expectContained (C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:13:75)
+        at C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:41:7
+
+    Error Context: test-results\long-url-wrap-long-URLs-at-402de-without-truncating-the-link-chromium\error-context.md
+
+  6) [chromium] › e2e\long-url-wrap.spec.ts:44:5 › long URLs at 1280px › automation URL title and instructions leave actions accessible 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    1130
+
+      11 |   expect(inner!.x).toBeGreaterThanOrEqual(outer!.x - 1);
+      12 |   expect(inner!.x + inner!.width).toBeLessThanOrEqual(outer!.x + outer!.width + 1);
+    > 13 |   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+         |                                                                           ^
+      14 | }
+      15 |
+      16 | for (const width of [1000, 1280]) {
+        at expectContained (C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:13:75)
+        at C:\Users\USER\.codex\worktrees\openworker-automation-retry\openworker\surfaces\gui\e2e\long-url-wrap.spec.ts:57:7
+
+    Error Context: test-results\long-url-wrap-long-URLs-at-50169-ns-leave-actions-accessible-chromium\error-context.md
+
+  6 failed
+    [chromium] › e2e\long-url-wrap.spec.ts:20:5 › long URLs at 1000px › user URL stays inside the right-aligned bubble 
+    [chromium] › e2e\long-url-wrap.spec.ts:33:5 › long URLs at 1000px › assistant URL wraps without truncating the link 
+    [chromium] › e2e\long-url-wrap.spec.ts:44:5 › long URLs at 1000px › automation URL title and instructions leave actions accessible 
+    [chromium] › e2e\long-url-wrap.spec.ts:20:5 › long URLs at 1280px › user URL stays inside the right-aligned bubble 
+    [chromium] › e2e\long-url-wrap.spec.ts:33:5 › long URLs at 1280px › assistant URL wraps without truncating the link 
+    [chromium] › e2e\long-url-wrap.spec.ts:44:5 › long URLs at 1280px › automation URL title and instructions leave actions accessible 

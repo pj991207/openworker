@@ -1,0 +1,117 @@
+[WebServer] (node:21744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+(node:19128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (27.3s)
+  x   2 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (30.1s)
+(node:33492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (2.8s)
+(node:44692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (8.1s)
+  ok  5 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (2.7s)
+(node:38864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (3.3s)
+  ok  6 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (8.4s)
+(node:11280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (6.9s)
+  ok  9 [chromium] › e2e\automation-toast.spec.ts:20:1 › a schedule-fired run pops the toast; View run opens its session (2.5s)
+(node:51672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s (6.9s)
+
+
+  1) [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('automation-toast')
+    Expected: 0
+    Received: 1
+
+    Call log:
+      - Expect "toHaveCount" with timeout 7000ms
+      - waiting for getByTestId('automation-toast')
+        11 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      41 |   await expect(page.getByTestId("automation-toast")).toContainText("Weekly CRM digest");
+      42 |   // auto-dismiss: gone within the 5s drain (+ slack for CI)
+    > 43 |   await expect(page.getByTestId("automation-toast")).toHaveCount(0, { timeout: 7000 });
+         |                                                      ^
+      44 | });
+      45 |
+        at D:\OSS\openworker-evidence\nov25-statelock-baseline-source\surfaces\gui\e2e\automation-toast.spec.ts:43:54
+
+    Error Context: test-results\automation-toast-the-toast-f320f-on-✕-and-by-itself-after-5s-chromium\error-context.md
+
+  2) [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('automation-toast')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('automation-toast')
+
+
+      34 |   await page.goto("/");
+      35 |   await sendAppEvent(page, RUN_STARTED);
+    > 36 |   await expect(page.getByTestId("automation-toast")).toBeVisible();
+         |                                                      ^
+      37 |   await page.getByTestId("toast-dismiss").click();
+      38 |   await expect(page.getByTestId("automation-toast")).toHaveCount(0);
+      39 |
+        at D:\OSS\openworker-evidence\nov25-statelock-baseline-source\surfaces\gui\e2e\automation-toast.spec.ts:36:54
+
+    Error Context: test-results\automation-toast-the-toast-f320f-on-✕-and-by-itself-after-5s-chromium-repeat3\error-context.md
+
+  3) [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('automation-toast')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('automation-toast')
+
+
+      34 |   await page.goto("/");
+      35 |   await sendAppEvent(page, RUN_STARTED);
+    > 36 |   await expect(page.getByTestId("automation-toast")).toBeVisible();
+         |                                                      ^
+      37 |   await page.getByTestId("toast-dismiss").click();
+      38 |   await expect(page.getByTestId("automation-toast")).toHaveCount(0);
+      39 |
+        at D:\OSS\openworker-evidence\nov25-statelock-baseline-source\surfaces\gui\e2e\automation-toast.spec.ts:36:54
+
+    Error Context: test-results\automation-toast-the-toast-f320f-on-✕-and-by-itself-after-5s-chromium-repeat4\error-context.md
+
+  3 failed
+    [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s 
+    [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s 
+    [chromium] › e2e\automation-toast.spec.ts:33:1 › the toast dismisses on ✕ and by itself after ~5s 
+  7 passed (1.4m)

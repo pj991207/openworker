@@ -1,0 +1,65 @@
+Long URL wrapping regression — 2026-11-30
+
+Repository: andrewyng/openworker
+Base: 74e59b3c620e4fb75ed4e78b90211abd641473e3
+Patch: a2fb25402986cb2e3afd807fccc4e4d7366c9402
+Environment: Windows 11, Node v24.17.0, Playwright 1.61.1, Chromium.
+
+Regression:
+  npx playwright test e2e/long-url-wrap.spec.ts --workers=1 --retries=0
+  On unchanged upstream production code with the new test: 6 failed.
+  npx playwright test e2e/long-url-wrap.spec.ts --workers=2 --retries=0
+  With the CSS patch: 6 passed (23.3s).
+
+Observed baseline failures:
+  1000px user bubble x=-1494.765625; transcript x=329.4375.
+  1280px user bubble x=-1237.15625; transcript x=351.828125.
+  Assistant scrollWidth-clientWidth: 1796px (1000px), 1561px (1280px).
+  Instructions scrollWidth-clientWidth: 1326px (1000px), 1130px (1280px).
+  The automation screenshots also show the URL title moving the actions off-screen.
+
+Full validation:
+  npx tsc --noEmit: exit 0.
+  npm test -- --maxWorkers=2 --minWorkers=1: 808 passed, 93 files (270.75s).
+  npm run build: exit 0, existing bundle-size warning (>500kB).
+  npx playwright test --workers=2 --retries=0: 378 passed, 4 skipped, 2 failed (10.3m).
+  Skips: existing opt-in documentation screenshots (DOCS_SHOTS=1).
+  Failures: automation-toast.spec.ts:20 (toast absent) and reasoning.spec.ts:7
+  (expected collapsed thinking-body count 0, received 1). All six URL regressions passed.
+
+Baseline investigation of the two unrelated failures:
+  Used the clean 74e59b3c source archive, with shared node_modules via junction and
+  an otherwise identical Playwright config on separate port 5201. styles.css and
+  e2e/fixtures.ts blob hashes matched upstream. No production changes.
+  automation-toast.spec.ts --repeat-each=5 --workers=2 --retries=0:
+    7 passed, 3 failed. The dismissal case lost its initial toast; the patched full
+    suite lost the same initial toast in the View-run case. Existing open #751
+    addresses the fixture's startup/socket readiness race.
+  reasoning.spec.ts --repeat-each=5 --workers=2 --retries=0: 5 passed.
+    Spontaneous failure was NOT reproduced by these baseline repeats.
+  Controlled diagnostic: copied reasoning.spec.ts to a scratch test and inserted
+    await expect(page.getByText("Decision made.").first()).toBeVisible();
+    before its first thinking-toggle click. The unchanged baseline then failed with
+    expected count 0, actual 1 at the collapsed-body assertion. The fixture finalizes
+    after four 120ms ticks; live and final controls share thinking-toggle. A late
+    click opens the final control. This is controlled timing evidence, not a claim
+    that the unchanged baseline test failed spontaneously. Diagnostic not in PR.
+  These local failures are disclosed; the full Windows suite is NOT recorded as green.
+
+Capture method:
+  The committed e2e/long-url-wrap.spec.ts captures layout.png before its containment
+  assertions. The before and after files here are copied from those outputs.
+  The chat capture is from the assistant-link case; automation from its edit/save case.
+  Both use viewport 1000x900 and the same synthetic URL:
+  https://example.com/search?q= + 30 repetitions of abcdefghij.
+  HTTP and WebSocket responses are the repository's hermetic fixture. Application
+  components, browser layout and CSS are real. Neither Python/backend/model calls nor
+  native Tauri are exercised. Fixture clock timestamps can differ between captures.
+  Regressions additionally cover 1280x900, full URL preservation, the user bubble's
+  78% bound, title/action containment and reopening the editor with unchanged values.
+
+Scope:
+  Product changes only in styles.css; browser regression in long-url-wrap.spec.ts.
+  No private source-system identifiers or internal URLs are included.
+  The related search found no directly matching fix. #208 is a different side-panel
+  control overflow report; #868 concerns Inbox Configure selects.

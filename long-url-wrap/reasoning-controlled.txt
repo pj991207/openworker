@@ -1,0 +1,39 @@
+[WebServer] (node:48832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:26060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\reasoning-late-click.spec.ts:7:1 › thinking streams live, then persists as a collapsed disclosure on the answer (11.3s)
+
+
+  1) [chromium] › e2e\reasoning-late-click.spec.ts:7:1 › thinking streams live, then persists as a collapsed disclosure on the answer 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('thinking-body')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('thinking-body')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      25 |   const toggle = page.getByTestId("thinking-toggle");
+      26 |   await expect(toggle).toHaveText(/Thought process/);
+    > 27 |   await expect(page.getByTestId("thinking-body")).toHaveCount(0); // collapsed by default
+         |                                                   ^
+      28 |   await toggle.click();
+      29 |   await expect(page.getByTestId("thinking-body")).toContainText(
+      30 |     "Weighing options. Comparing tradeoffs. Settling it.",
+        at D:\OSS\openworker-evidence\nov25-statelock-baseline-source\surfaces\gui\e2e\reasoning-late-click.spec.ts:27:51
+
+    Error Context: test-results\reasoning-late-click-think-95807-ed-disclosure-on-the-answer-chromium\error-context.md
+
+  1 failed
+    [chromium] › e2e\reasoning-late-click.spec.ts:7:1 › thinking streams live, then persists as a collapsed disclosure on the answer 
