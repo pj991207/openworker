@@ -76,7 +76,14 @@ Scope:
     python -m pytest tests/test_live_models.py tests/test_model_errors.py
       tests/test_model_catalog.py -q: 145 passed, 1 skipped (39.55s).
     The earlier GUI checks above exercised identical GUI code on a2fb2540.
-    Current-head CI is tracked on PR #974; do not treat the first failed run as green.
+    Current-head CI: https://github.com/andrewyng/openworker/actions/runs/46425677619
+    All three jobs SUCCESS for 89e5a481f7f401ad1a97b27f4c4276dac4832a5a:
+      pytest: 6029 passed, 66 skipped, 1 warning (544.31s); coverage 80.6%.
+      gui-unit: TypeScript passed; 808 tests passed in 93 files.
+      gui-e2e: 379 passed, 4 skipped, 1 flaky (reasoning.spec.ts passed on retry).
+    The first run's GUI E2E also passed with that reasoning retry. No claim that
+    all browser cases passed on their first attempt. Local Windows failures remain
+    recorded above. PR #974 marked ready for review after these head-specific checks.
   No private source-system identifiers or internal URLs are included.
   The related search found no directly matching fix. #208 is a different side-panel
   control overflow report; #868 concerns Inbox Configure selects.
