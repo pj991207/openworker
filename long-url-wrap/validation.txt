@@ -3,6 +3,7 @@ Long URL wrapping regression — 2026-11-30
 Repository: andrewyng/openworker
 Base: 74e59b3c620e4fb75ed4e78b90211abd641473e3
 Patch: a2fb25402986cb2e3afd807fccc4e4d7366c9402
+Final head: 89e5a481f7f401ad1a97b27f4c4276dac4832a5a (adds only a Python test fix).
 Environment: Windows 11, Node v24.17.0, Playwright 1.61.1, Chromium.
 
 Regression:
@@ -64,6 +65,18 @@ Capture method:
 
 Scope:
   Product changes only in styles.css; browser regression in long-url-wrap.spec.ts.
+  Supporting test-only commit in tests/test_live_models.py:
+    The first GitHub run (46423889061) passed gui-unit and gui-e2e, but pytest
+    failed the pre-existing historical Anthropic fixture assertion at its November
+    30 retirement date: expected chat, actual retired. 6025 passed, 66 skipped,
+    1 failed, 1 warning. The same single failure was reproduced locally.
+    Pin the historical facts test to its capture date (2026-11-10), retaining its
+    assertions; add real-parser checks for before/on/after the retirement date.
+    No Python production code changes. Supporting change reviewed independently.
+    python -m pytest tests/test_live_models.py tests/test_model_errors.py
+      tests/test_model_catalog.py -q: 145 passed, 1 skipped (39.55s).
+    The earlier GUI checks above exercised identical GUI code on a2fb2540.
+    Current-head CI is tracked on PR #974; do not treat the first failed run as green.
   No private source-system identifiers or internal URLs are included.
   The related search found no directly matching fix. #208 is a different side-panel
   control overflow report; #868 concerns Inbox Configure selects.
